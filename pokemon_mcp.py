@@ -23,10 +23,10 @@ async def get_pokemon(name: str) -> str:
         name: Name of the Pokémon to look up
     """
     pokemon_data = await info_module.make_pokemon_request(name)
-    
+
     if not pokemon_data:
         return f"Unable to find Pokémon '{name}'. Please check the spelling and try again."
-    
+
     return info_module.format_pokemon_data(pokemon_data)
 
 @mcp.tool()
@@ -57,5 +57,9 @@ async def suggest_team(description: str) -> str:
     """
     return await team_module.suggest_team(description)
 
+def main():
+    """Main entry point for stdio transport"""
+    mcp.run(transport='stdio')
+
 if __name__ == "__main__":
-    mcp.run(transport='sse')
+    main()
